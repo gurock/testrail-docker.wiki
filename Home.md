@@ -3,11 +3,13 @@
 ## Requirements
   * [Install docker](https://docs.docker.com/install/linux/docker-ce/ubuntu/) +
     [docker-compose](https://docs.docker.com/compose/install/) (on Linux, using `pip` is recommended)
+  * Some basic understanding of docker _(e.g knowing what containers, images, detached mode, ... are)_ <br/>
+    &rarr; Official "Get Started" available [here](https://docs.docker.com/get-started)
   * Optional: If you're using the `quickstart.sh` script, also install `sudo` and  `ip` (usually pre-installed on most systems)
 
 ## Getting started
 
-Please have a look at the [Readme-file in the repo](https://github.com/gurock/testrail-docker/blob/master/README.md).
+Please have a look at the [Readme](https://github.com/gurock/testrail-docker/blob/master/README.md) in the Github repo.
 
 
 TestRail uses [docker-compose](https://docs.docker.com/compose/) to run the individual services neccesary and link the containers together.  
@@ -106,8 +108,6 @@ Just create a backup of these folders.
   * MYSQL_PATH 
 
   * HTTP_PORT
-  * HTTPS_PORT
-  * SSL
   
   * DB_PORT
   * DB_URL
@@ -116,9 +116,6 @@ Just create a backup of these folders.
   * DB_NAME
   * DB_ROOT_PWD
   * TR_DEFAULT_TASK_EXECUTION
-
-### HTTPS/SSL Configuration
-TBD
 
 ### Building the Images Yourself
 It's also possible to build the docker images by yourself. All Dockerfiles can be found in [this folder](https://github.com/gurock/testrail-docker/tree/master/Dockerfiles).
