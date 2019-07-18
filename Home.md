@@ -30,6 +30,12 @@ Otherwise, it's also possible to provide the env-variables via command line like
 ### Using a Database within Containers
 If you've ran a dedicated DB just for TestRail, it makes sense to also run the DB in a container.
 Follow these steps to upgrade:
+  * Check the privileges of the mysql user before migrating -- if a user was created with '@localhost' (restricting access to "from localhost only"), you need to create a new user with sufficient right to allow remote connections
+    - Access the DB with `mysql -p` and list all users + host: `SELECT user, host FROM mysql.user;`
+    - If the TestRail user has 'localhost' or some IP in the 'host' column (and not '%'), a new user needs to be created
+      - `CREATE USER 'testraildocker'@'%' IDENTIFIED BY 'newpassword';`
+      - `GRANT ALL ON testrail.* TO 'testraildocker'@'%';`<br/>
+      _(The '%' allows remote connections from any IP. If you know your docker subnet -- usually 172.16.255.255 -- use the respective internal docker subnet instead of '%' for security hardening.)_
   * Copy the whole content of `/var/lib/mysql` to the `_mysql` folder and the `config.php` file to `_config`.
   * If you want to keep attachments, reports, logs, and audit-logs, create the folders
     `logs, audit, reports, attachments` in the `_opt` folder and copy the content from the old location to the newly created folders.
